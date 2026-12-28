@@ -28,8 +28,8 @@ export default function LoginPage() {
       await authService.login(values);
       router.push("/");
       router.refresh();
-    } catch (e: any) {
-      setError(e.response?.data?.error ?? "Não foi possível entrar.");
+    } catch {
+      setError("Não foi possível entrar. Confira os dados e tente novamente.");
     }
   };
   const google = async () => {
@@ -40,11 +40,9 @@ export default function LoginPage() {
       await authService.createGoogleSession(idToken);
       router.push("/");
       router.refresh();
-    } catch (e: any) {
-      if (e.code !== "auth/popup-closed-by-user")
-        setError(
-          e.response?.data?.error ?? "Não foi possível entrar com Google.",
-        );
+    } catch (e: unknown) {
+      if (!(typeof e === "object" && e !== null && "code" in e && e.code === "auth/popup-closed-by-user"))
+        setError("Não foi possível entrar com Google. Tente novamente.");
       await signOutFirebase();
     } finally {
       setGoogleLoading(false);
@@ -65,6 +63,7 @@ export default function LoginPage() {
           <form
             onSubmit={handleSubmit(submit)}
             className="space-y-5"
+            aria-busy={busy}
             noValidate
           >
             <label className="block" htmlFor="email">
@@ -122,6 +121,7 @@ export default function LoginPage() {
           </form>
           <div className="my-6 text-center text-outline">ou continue com</div>
           <button
+            type="button"
             onClick={google}
             disabled={busy}
             className="w-full border border-outline-variant p-3 rounded-lg disabled:opacity-60"

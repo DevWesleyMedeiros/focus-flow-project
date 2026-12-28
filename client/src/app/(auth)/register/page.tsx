@@ -25,8 +25,8 @@ export default function RegisterPage() {
       setError("");
       await authService.register(data);
       router.push("/login");
-    } catch (e: any) {
-      setError(e.response?.data?.error ?? "Não foi possível criar a conta.");
+    } catch {
+      setError("Não foi possível criar a conta. Confira os dados e tente novamente.");
     }
   };
   return (
@@ -38,6 +38,7 @@ export default function RegisterPage() {
           <p className="mb-5">Comece sua jornada. Junte-se ao FocusFlow.</p>
           <form
             noValidate
+            aria-busy={isSubmitting}
             onSubmit={handleSubmit(submit)}
             className="space-y-4"
           >
