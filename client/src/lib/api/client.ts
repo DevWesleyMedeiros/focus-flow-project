@@ -1,3 +1,5 @@
+// Arquivo de configuração do cliente Axios para comunicação com a API. Com ele, eu posso centralizar a configuração do Axios, incluindo a URL base da API, cabeçalhos padrão e interceptadores para tratamento de erros.
+
 import axios from "axios";
 
 const apiClient = axios.create({
@@ -8,7 +10,7 @@ const apiClient = axios.create({
   },
 });
 
-// Interceptor para tratamento de erros global
+// Interceptor para tratamento de erros global. Com ele, eu posso capturar erros de resposta da API e tratá-los de forma consistente em toda a aplicação.
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {

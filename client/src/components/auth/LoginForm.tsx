@@ -1,4 +1,4 @@
-// Formulário de login implementado com React Hook Form + Zod - alinhado com REGRAS_DE_NEGOCIO_LOGIN.md
+// Formulário de login implementado com React Hook Form + Zod
 "use client";
 
 import { authService } from "../../lib/api/authService";

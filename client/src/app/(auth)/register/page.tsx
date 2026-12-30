@@ -26,7 +26,9 @@ export default function RegisterPage() {
       await authService.register(data);
       router.push("/login");
     } catch {
-      setError("Não foi possível criar a conta. Confira os dados e tente novamente.");
+      setError(
+        "Não foi possível criar a conta. Confira os dados e tente novamente.",
+      );
     }
   };
   return (
@@ -78,6 +80,7 @@ export default function RegisterPage() {
               </p>
             )}
             <button
+              type="submit"
               disabled={isSubmitting}
               className="w-full bg-primary p-3 rounded"
             >
