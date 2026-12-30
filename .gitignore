@@ -32,3 +32,6 @@ server/prisma/*.db-journal
 .vercel/
 *.tsbuildinfo
 .trae/
+
+# Prisma generated files
+**/generated/prisma/
