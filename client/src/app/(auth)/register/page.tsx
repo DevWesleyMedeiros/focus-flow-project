@@ -32,17 +32,19 @@ export default function RegisterPage() {
     }
   };
   return (
-    <main className="bg-background min-h-screen flex items-center justify-center">
+    <main className="bg-background min-h-screen flex items-center justify-center ">
       <section className="w-full max-w-[420px] px-6">
         <div className="bg-surface-container p-8 rounded-xl">
-          <h1 className="text-primary text-3xl mb-6">FocusFlow</h1>
-          <h2 className="text-xl mb-2">Crie uma conta</h2>
-          <p className="mb-5">Comece sua jornada. Junte-se ao FocusFlow.</p>
+          <h1 className="text-primary text-3xl mb-6">Pomodoro Timer</h1>
+          <h2 className="text-xl mb-2 text-primary">Crie sua conta</h2>
+          <p className="mb-5 text-on-surface">
+            Comece sua jornada. Gerencie seu tempo de estudos.
+          </p>
           <form
             noValidate
             aria-busy={isSubmitting}
             onSubmit={handleSubmit(submit)}
-            className="space-y-4"
+            className="space-y-4 text-on-surface"
           >
             {(
               [
@@ -60,7 +62,7 @@ export default function RegisterPage() {
                   disabled={isSubmitting}
                   aria-invalid={!!errors[name]}
                   aria-describedby={errors[name] ? `${name}-error` : undefined}
-                  className="w-full p-3 rounded bg-surface-container-low border"
+                  className="w-full p-3 rounded bg-surface-container-low"
                   {...register(name)}
                 />
                 {errors[name] && (
@@ -70,7 +72,7 @@ export default function RegisterPage() {
                 )}
               </div>
             ))}
-            <p className="text-sm">
+            <p className="text-sm text-on-surface">
               Senha: 8–15 caracteres, com maiúscula, minúscula, número e
               caractere especial.
             </p>

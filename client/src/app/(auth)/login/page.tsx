@@ -41,7 +41,14 @@ export default function LoginPage() {
       router.push("/");
       router.refresh();
     } catch (e: unknown) {
-      if (!(typeof e === "object" && e !== null && "code" in e && e.code === "auth/popup-closed-by-user"))
+      if (
+        !(
+          typeof e === "object" &&
+          e !== null &&
+          "code" in e &&
+          e.code === "auth/popup-closed-by-user"
+        )
+      )
         setError("Não foi possível entrar com Google. Tente novamente.");
       await signOutFirebase();
     } finally {
@@ -53,7 +60,7 @@ export default function LoginPage() {
     <main className="bg-background text-on-background min-h-screen flex items-center justify-center etched-surface">
       <section className="w-full max-w-[420px] px-6">
         <div className="bg-surface-container border border-outline-variant p-8 rounded-xl shadow-2xl">
-          <h1 className="font-headline-lg text-primary mb-8">FocusFlow</h1>
+          <h1 className="font-headline-lg text-primary mb-8">Pomodoro Timer</h1>
           <h2 className="font-headline-lg text-on-surface">
             BEM-VINDO DE VOLTA
           </h2>
@@ -67,7 +74,7 @@ export default function LoginPage() {
             noValidate
           >
             <label className="block" htmlFor="email">
-              E-mail
+              E-mail{" "}
               <input
                 id="email"
                 type="email"
@@ -85,7 +92,7 @@ export default function LoginPage() {
               </p>
             )}
             <label className="block" htmlFor="password">
-              Senha
+              Senha{" "}
               <input
                 id="password"
                 type="password"
@@ -113,6 +120,7 @@ export default function LoginPage() {
               </p>
             )}
             <button
+              type="submit"
               disabled={busy}
               className="w-full bg-primary text-on-primary p-3 rounded-lg disabled:opacity-60"
             >
