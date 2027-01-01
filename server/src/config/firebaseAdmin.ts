@@ -1,7 +1,5 @@
-// TODO: Inicializar Firebase Admin SDK - configurar credenciais do service account
 import { cert, getApps, initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import { getFirestore } from "firebase-admin/firestore";
 
 const rawServiceAccount = process.env["FIREBASE_SERVICE_ACCOUNT_KEY"];
 
@@ -30,25 +28,13 @@ const adminAuth = (() => {
   }
 
   return {
-    verifyIdToken: async () => {
+    verifyIdToken: () => {
       throw new Error("Firebase Admin not initialized");
     },
-    verifySessionCookie: async () => {
+    verifySessionCookie: () => {
       throw new Error("Firebase Admin not initialized");
     },
   } as unknown as ReturnType<typeof getAuth>;
 })();
 
-const adminDb = (() => {
-  if (rawServiceAccount) {
-    return getFirestore();
-  }
-
-  if (getApps().length) {
-    return getFirestore();
-  }
-
-  return undefined;
-})();
-
-export { adminAuth, adminDb, getApps };
+export { adminAuth, getApps };
