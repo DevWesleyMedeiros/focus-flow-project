@@ -46,14 +46,20 @@ export default function RegisterPage() {
             onSubmit={handleSubmit(submit)}
             className="space-y-4 text-on-surface"
           >
-            {(
+            {// placeholder, label, input, type
+            (
               [
-                ["displayName", "Nome", "text"],
-                ["email", "E-mail", "email"],
-                ["password", "Senha", "password"],
-                ["confirmPassword", "Confirme sua senha", "password"],
+                ["displayName", "Seu nome", "Nome", "text"],
+                ["email", "Seu@email", "E-mail", "email"],
+                ["password", "Digite sua senha", "Senha", "password"],
+                [
+                  "confirmPassword",
+                  "Confirme sua senha",
+                  "Confirme sua senha",
+                  "password",
+                ],
               ] as const
-            ).map(([name, label, type]) => (
+            ).map(([name, placeholder, label, type]) => (
               <div key={name}>
                 <label htmlFor={name}>{label}</label>
                 <input
@@ -62,7 +68,8 @@ export default function RegisterPage() {
                   disabled={isSubmitting}
                   aria-invalid={!!errors[name]}
                   aria-describedby={errors[name] ? `${name}-error` : undefined}
-                  className="w-full p-3 rounded bg-surface-container-low"
+                  placeholder={placeholder}
+                  className="w-full p-3 rounded bg-surface-container-low outline-outline-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                   {...register(name)}
                 />
                 {errors[name] && (
@@ -84,14 +91,14 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-primary p-3 rounded"
+              className="w-full bg-primary p-3 rounded text-on-primary hover:bg-primary-container focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
             >
               {isSubmitting ? "Criando..." : "Criar conta"}
             </button>
           </form>
           <p className="mt-6 text-center">
             Já possui conta?{" "}
-            <Link href="/login" className="text-primary">
+            <Link href="/login" className="text-primary hover:underline">
               Entrar
             </Link>
           </p>

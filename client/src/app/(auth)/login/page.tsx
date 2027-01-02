@@ -82,7 +82,7 @@ export default function LoginPage() {
                 aria-invalid={!!errors.email}
                 aria-describedby={errors.email ? "email-error" : undefined}
                 disabled={busy}
-                className="w-full mt-1 p-3 rounded-lg bg-surface-container-low border border-outline-variant"
+                className="w-full mt-1 p-3 rounded-lg bg-surface-container-low border border-outline-variant outline-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                 {...register("email")}
               />
             </label>
@@ -102,7 +102,7 @@ export default function LoginPage() {
                   errors.password ? "password-error" : undefined
                 }
                 disabled={busy}
-                className="w-full mt-1 p-3 rounded-lg bg-surface-container-low border border-outline-variant"
+                className="w-full mt-1 p-3 rounded-lg bg-surface-container-low border border-outline-variant outline-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                 {...register("password")}
               />
             </label>
@@ -111,7 +111,10 @@ export default function LoginPage() {
                 {errors.password.message}
               </p>
             )}
-            <Link href="/forgot-password" className="text-primary text-sm">
+            <Link
+              href="/forgot-password"
+              className="text-primary text-sm hover:underline mt-2 block"
+            >
               Esqueceu sua senha?
             </Link>
             {error && (
@@ -122,7 +125,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full bg-primary text-on-primary p-3 rounded-lg disabled:opacity-60"
+              className="w-full bg-primary text-on-primary p-3 rounded-lg disabled:opacity-60 hover:bg-primary-container focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
             >
               {isSubmitting ? "Entrando..." : "Entrar"}
             </button>
@@ -132,13 +135,13 @@ export default function LoginPage() {
             type="button"
             onClick={google}
             disabled={busy}
-            className="w-full border border-outline-variant p-3 rounded-lg disabled:opacity-60"
+            className="w-full border border-outline-variant p-3 rounded-lg disabled:opacity-60 *:hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
           >
             {googleLoading ? "Conectando..." : "Continuar com Google"}
           </button>
           <p className="mt-7 text-center">
             Não possui conta?{" "}
-            <Link className="text-primary" href="/register">
+            <Link className="text-primary hover:underline" href="/register">
               Criar workspace
             </Link>
           </p>
